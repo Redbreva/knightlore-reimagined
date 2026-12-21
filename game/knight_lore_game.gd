@@ -713,6 +713,11 @@ func _on_gamepad_connection_lost() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# The game left behind by Return to Title must not carry on unseen.
+	var on_title: bool = main_menu != null and main_menu.visible
+	room_container.process_mode = Node.PROCESS_MODE_DISABLED if on_title else Node.PROCESS_MODE_INHERIT
+	if on_title:
+		return
 	if _transition_cooldown > 0.0:
 		_transition_cooldown = maxf(0.0, _transition_cooldown - delta)
 	if _invuln_timer > 0.0:
