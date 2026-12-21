@@ -82,6 +82,16 @@ The keyboard and controller both work all the time; just use either one. If your
 
 **Take care with R:** it restarts straight away, without asking.
 
+## Side buttons
+
+![Side buttons either side of the room](shots/side_buttons.jpg)
+
+Prefer clicking to remembering keys? Open **Settings** and switch on **Side Buttons**. Icons then appear either side of the room, each showing its key or controller button if it has one.
+
+- **Left:** Map, Hint, Pick up / Drop, Camera and Movement.
+- **Right:** Pause, Save Game, Sound, Settings and Quit to Title.
+- **Quit to Title** needs a second click, because it does not save your game.
+
 ## Moving with a controller
 
 The rooms are drawn at an angle, and the controller allows for that.
@@ -123,9 +133,10 @@ Open **Settings** from the title screen or the pause menu.
 | Music and Sound FX Volume | Set separately |
 | Invulnerability | Nothing can hurt you: good for exploring |
 | Jump Boost | Higher, longer jumps |
+| Side Buttons | Shows clickable icons either side of the room. Off to begin with |
 | Atmosphere FX | **High** adds fog and soft shadows. Choose **Fast** if the game feels slow |
 
-To save, pause and choose **Save Game**. There are **three slots**. Load one from the pause menu or the title screen. The game does not save by itself, so save before you quit.
+To save, pause and choose **Save Game**, or click **Save Game** in the side buttons. There are **three slots**. Load one from the pause menu or the title screen. The game does not save by itself, so save before you quit.
 
 Saves and settings are kept in `~/Library/Application Support/Godot/app_userdata/Knight Lore`.
 

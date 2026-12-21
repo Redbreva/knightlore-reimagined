@@ -41,11 +41,14 @@ var _current_settings: Dictionary = {
 	"invulnerable": false,
 	"jump_boost": false,
 	"high_quality_lighting": false,
+	"side_buttons": false,
 	"skip_prologue": false
 }
 const SETTINGS_PATH := "user://settings.json"
 var _camera_mode: DioramaCameraRig.ProjectionMode = DioramaCameraRig.ProjectionMode.TRUE_ISOMETRIC
 var _use_rotational: bool = false
+var _side_buttons: KlSideButtons
+var _interact_requested: bool = false
 var _transition_lock: bool = false
 var _transition_cooldown: float = 0.0
 var _is_transforming: bool = false
@@ -133,6 +136,10 @@ func _ready() -> void:
 	hud.name = "KnightLoreHud"
 	add_child(hud)
 
+	_side_buttons = KlSideButtons.new()
+	_side_buttons.action_pressed.connect(_on_side_button)
+	add_child(_side_buttons)
+
 	pause_menu = KnightLorePauseMenu.new()
 	pause_menu.name = "KnightLorePauseMenu"
 	pause_menu.resume_requested.connect(_on_pause_resume)
@@ -163,12 +170,14 @@ func _ready() -> void:
 	_settings_dialog = KnightLoreSettingsDialog.new()
 	_settings_dialog.set_audio_manager(audio_manager)
 	_settings_dialog.settings_saved.connect(_apply_settings)
+	_settings_dialog.closed.connect(_resume_if_no_menu)
 	add_child(_settings_dialog)
 
 	_save_load_dialog = KnightLoreSaveLoadDialog.new()
 	_save_load_dialog.set_audio_manager(audio_manager)
 	_save_load_dialog.save_selected.connect(_on_save_game_selected)
 	_save_load_dialog.load_selected.connect(_on_load_game_selected)
+	_save_load_dialog.closed.connect(_resume_if_no_menu)
 	add_child(_save_load_dialog)
 
 	_map_dialog = KnightLoreMapDialog.new()
@@ -698,7 +707,49 @@ func _is_run_over() -> bool:
 	return session != null and (session.game_over or session.quest_completed) and not _victory_sequence_active
 
 
+func _on_side_button(action: StringName) -> void:
+	match action:
+		&"map":
+			_toggle_map()
+		&"hint":
+			_toggle_hint(session.current_room_id)
+		&"pick_up_drop":
+			_interact_requested = true
+		&"camera":
+			_on_pause_camera_toggled(_camera_mode == DioramaCameraRig.ProjectionMode.TRUE_ISOMETRIC)
+			hud.show_toast("Camera: %s" % ("True Isometric" if _camera_mode == DioramaCameraRig.ProjectionMode.TRUE_ISOMETRIC else "2:1 Dimetric"), 1.6)
+		&"movement":
+			_on_pause_control_toggled(not _use_rotational)
+			hud.show_toast("Controls: %s" % ("Classic Rotational" if _use_rotational else "Directional (8-Way)"), 1.6)
+		&"pause":
+			_toggle_pause()
+		&"save":
+			get_tree().paused = true
+			_on_open_save_dialog()
+		&"sound":
+			hud.show_toast("Sound: %s" % ("OFF" if audio_manager.toggle_mute() else "ON"), 1.2)
+		&"settings":
+			get_tree().paused = true
+			_on_open_settings()
+		&"quit":
+			_on_return_to_main_menu()
+
+
+## Settings and Save Game can be opened straight from play, so closing them has to resume it.
+func _resume_if_no_menu() -> void:
+	if _get_active_menu() == null:
+		get_tree().paused = false
+
+
+func _refresh_side_buttons() -> void:
+	var enabled: bool = bool(_current_settings.get("side_buttons", false))
+	_side_buttons.visible = enabled and hud.visible and not _is_run_over()
+	_side_buttons.set_state(_use_rotational, audio_manager.muted)
+	hud.set_prompt_badge_visible(not enabled)
+
+
 func _on_gamepad_device_changed(using_gamepad: bool) -> void:
+	_side_buttons.set_gamepad_prompts(using_gamepad)
 	if hud != null:
 		hud.set_gamepad_prompts(using_gamepad)
 	if main_menu != null:
@@ -710,6 +761,10 @@ func _on_gamepad_connection_lost() -> void:
 		hud.show_toast("Controller disconnected", 2.5)
 	if pause_menu != null and not pause_menu.visible:
 		_toggle_pause()
+
+
+func _process(_delta: float) -> void:
+	_refresh_side_buttons()
 
 
 func _physics_process(delta: float) -> void:
@@ -765,8 +820,9 @@ func _physics_process(delta: float) -> void:
 			_check_hazards()
 		return
 
-	if Input.is_action_just_pressed("interact") and player != null:
+	if (Input.is_action_just_pressed("interact") or _interact_requested) and player != null:
 		_handle_interact()
+	_interact_requested = false
 
 	session.advance_cycle(delta)
 	if session.game_over:
@@ -1275,6 +1331,7 @@ func _apply_settings(dict: Dictionary) -> void:
 	for k: String in dict:
 		_current_settings[k] = dict[k]
 	_apply_settings_to_session_and_player()
+	_refresh_side_buttons()
 	_save_settings_to_disk()
 
 

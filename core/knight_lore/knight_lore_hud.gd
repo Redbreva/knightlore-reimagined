@@ -702,6 +702,12 @@ func set_gamepad_prompts(enabled: bool) -> void:
 	_refresh_prompts()
 
 
+## The side buttons show the same keys, so the prompt in the corner is not needed with them.
+func set_prompt_badge_visible(enabled: bool) -> void:
+	if _top_right_panel != null:
+		_top_right_panel.visible = enabled
+
+
 func _refresh_prompts() -> void:
 	var ctrl_txt: String = "[Tab] %s  |  [P] Pause" % ("Rotational" if _is_rotational else "Directional")
 	var end_txt: String = "Press [Enter] or [R] to Play Again"

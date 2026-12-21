@@ -15,6 +15,7 @@ var _sfx_volume: float = 0.90
 var _invulnerable: bool = false
 var _jump_boost: bool = false
 var _high_quality_lighting: bool = false
+var _side_buttons: bool = false
 
 var _lives_btn: Button
 var _music_slider: HSlider
@@ -24,6 +25,7 @@ var _sfx_val_label: Label
 var _invuln_btn: Button
 var _jump_btn: Button
 var _hq_lighting_btn: Button
+var _side_buttons_btn: Button
 var _audio_mgr: ZxAudioManager
 
 
@@ -203,6 +205,20 @@ func _build_ui() -> void:
 	hq_row.add_child(_hq_lighting_btn)
 	vbox.add_child(hq_row)
 
+	# --- 7. Side Buttons (icon columns either side of the room) ---
+	var side_row := HBoxContainer.new()
+	var side_lbl := Label.new()
+	side_lbl.text = "Side Buttons:"
+	side_lbl.custom_minimum_size = Vector2(160, 0)
+	side_lbl.add_theme_color_override("font_color", Color(0.95, 0.88, 0.72))
+	side_row.add_child(side_lbl)
+
+	_side_buttons_btn = Button.new()
+	_side_buttons_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_side_buttons_btn.pressed.connect(_on_side_buttons_toggled)
+	side_row.add_child(_side_buttons_btn)
+	vbox.add_child(side_row)
+
 	var sep2 := HSeparator.new()
 	vbox.add_child(sep2)
 
@@ -224,6 +240,7 @@ func open(current_settings: Dictionary) -> void:
 	_invulnerable = bool(current_settings.get("invulnerable", false))
 	_jump_boost = bool(current_settings.get("jump_boost", false))
 	_high_quality_lighting = bool(current_settings.get("high_quality_lighting", false))
+	_side_buttons = bool(current_settings.get("side_buttons", false))
 
 	_music_slider.value = _music_volume
 	_sfx_slider.value = _sfx_volume
@@ -243,7 +260,8 @@ func get_settings() -> Dictionary:
 		"sfx_volume": _sfx_volume,
 		"invulnerable": _invulnerable,
 		"jump_boost": _jump_boost,
-		"high_quality_lighting": _high_quality_lighting
+		"high_quality_lighting": _high_quality_lighting,
+		"side_buttons": _side_buttons
 	}
 
 
@@ -262,6 +280,8 @@ func _update_display() -> void:
 	_jump_btn.text = "ON (High & Far)" if _jump_boost else "OFF (Normal)"
 	if _hq_lighting_btn != null:
 		_hq_lighting_btn.text = "High (Fog + Soft Shadows)" if _high_quality_lighting else "Fast (Recommended)"
+	if _side_buttons_btn != null:
+		_side_buttons_btn.text = "ON (Icons beside the Room)" if _side_buttons else "OFF"
 
 
 func _on_lives_cycle_pressed() -> void:
@@ -309,6 +329,13 @@ func _on_jump_toggled() -> void:
 
 func _on_hq_lighting_toggled() -> void:
 	_high_quality_lighting = not _high_quality_lighting
+	_play_click()
+	_update_display()
+	_emit_change()
+
+
+func _on_side_buttons_toggled() -> void:
+	_side_buttons = not _side_buttons
 	_play_click()
 	_update_display()
 	_emit_change()
