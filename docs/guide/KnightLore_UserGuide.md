@@ -18,9 +18,10 @@ This is a 3D remake of the 1984 ZX Spectrum classic, with orchestral music, a ro
 # Quick Start
 
 1. Open **Knight Lore**. The window fills the screen; the green button in its corner switches to true full screen.
-2. Press any key or controller button, then choose **Start Game**.
-3. Read the story page and choose **Enter the Castle**. Tick **Do not show prologue again on start** to skip it next time.
-4. Walk through the archways to explore. Stuck in a room? Press **H**, or **Triangle / Y**, for a hint.
+2. The first time, wait a minute or so while the game says **Preparing the castle**. After that it takes a few seconds.
+3. Press any key or controller button, then choose **Start Game**.
+4. Read the story page and choose **Enter the Castle**. Tick **Do not show prologue again on start** to skip it next time.
+5. Walk through the archways to explore. Stuck in a room? Press **H**, or **Triangle / Y**, for a hint.
 
 # How to Play
 

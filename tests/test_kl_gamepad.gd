@@ -127,6 +127,19 @@ func test_controller_runs_the_title_menu() -> void:
 	assert_true(game.main_menu.visible)
 
 
+func test_splash_waits_for_the_graphics_to_be_prepared() -> void:
+	var game: Node = await _make_game()
+	var menu: KnightLoreMainMenu = game.main_menu
+	menu.show_preparing(0.5, true)
+	game._gamepad._input(_button(JOY_BUTTON_A))
+	assert_true(menu.is_splash_active(), "Buttons are ignored while preparing")
+	assert_string_contains(menu._press_key_label.text, "50%")
+	menu.show_preparing(1.0, true)
+	assert_eq(menu._press_key_label.text, KnightLoreMainMenu.PRESS_KEY_TEXT)
+	game._gamepad._input(_button(JOY_BUTTON_A))
+	assert_false(menu.is_splash_active())
+
+
 func test_controller_shortcuts_during_play() -> void:
 	var game: Node = await _make_game()
 	var pad: KlGamepadDirector = game._gamepad

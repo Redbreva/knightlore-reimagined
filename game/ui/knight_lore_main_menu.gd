@@ -23,6 +23,7 @@ const ZX_PALETTE: Dictionary = {
 }
 
 const KEYBOARD_STATUS := "Press Space or Enter to Enter the Castle. Tab in-game to switch controls."
+const PRESS_KEY_TEXT := "PRESS ANY KEY OR BUTTON TO START"
 const BACKGROUND_PATH := "res://assets/ui/background.webp"
 const LOGO_PATH := "res://assets/ui/knight_lore_reimagined_logo.png"
 
@@ -35,6 +36,7 @@ var _selected_camera_mode: String = "true_isometric"
 var _master_vol: float = 0.8
 var _muted: bool = false
 var _splash_active: bool = true
+var _preparing: bool = false
 
 var _bg_tex_rect: TextureRect
 var _logo_tex_rect: TextureRect
@@ -153,7 +155,7 @@ func _build_ui() -> void:
 
 	_press_key_label = Label.new()
 	_press_key_label.name = "PressAnyKeyLabel"
-	_press_key_label.text = "PRESS ANY KEY OR BUTTON TO START"
+	_press_key_label.text = PRESS_KEY_TEXT
 	_press_key_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_press_key_label.anchor_left = 0.0
 	_press_key_label.anchor_right = 1.0
@@ -316,6 +318,23 @@ func is_splash_active() -> bool:
 	return _splash_active
 
 
+## Keeps the splash up, showing progress, while the graphics are prepared. 1.0 means ready.
+func show_preparing(fraction: float, first_time: bool) -> void:
+	_preparing = fraction < 1.0
+	if _press_key_label == null:
+		return
+	if not _preparing:
+		_press_key_label.text = PRESS_KEY_TEXT
+		return
+	_press_key_label.text = "PREPARING THE CASTLE   %d%%" % int(fraction * 100.0)
+	if first_time:
+		_press_key_label.text += "   (first time only: about a minute)"
+
+
+func is_preparing() -> bool:
+	return _preparing
+
+
 func dismiss_splash() -> void:
 	_dismiss_splash()
 
@@ -339,7 +358,7 @@ func set_gamepad_prompts(enabled: bool) -> void:
 
 
 func _dismiss_splash() -> void:
-	if not _splash_active:
+	if not _splash_active or _preparing:
 		return
 	_splash_active = false
 	if OS.has_feature("web"):

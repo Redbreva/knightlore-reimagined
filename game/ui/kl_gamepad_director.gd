@@ -69,7 +69,8 @@ func _handle_button(button: JoyButton) -> bool:
 		var main_menu := menu as KnightLoreMainMenu
 		if main_menu.is_splash_active():
 			main_menu.dismiss_splash()
-			_focus_menu(menu)
+			if not main_menu.is_splash_active():
+				_focus_menu(menu)
 			return true
 		if button == JOY_BUTTON_START:
 			main_menu.start_game()

@@ -214,6 +214,7 @@ func _ready() -> void:
 	var show_title: bool = OS.get_environment("FILMATION_KL_NO_MENU") != "1" and OS.get_environment("FILMATION_KL_ROOM").is_empty() and OS.get_environment("FILMATION_CAPTURE_PAUSE") != "1" and capture_end.is_empty() and capture_dialog.is_empty()
 	if show_title:
 		_show_main_menu()
+		_warm_up_graphics()
 	else:
 		if main_menu != null:
 			main_menu.visible = false
@@ -247,6 +248,20 @@ func _ready() -> void:
 			session.day_count = 40
 			session.game_over = true
 			_on_game_over("OUT OF TIME")
+
+
+## Compiles the graphics behind the splash, so entering the castle and new rooms do not freeze.
+func _warm_up_graphics() -> void:
+	if not KlGraphicsWarmup.is_supported() or main_menu == null or not main_menu.is_splash_active():
+		return
+	var high_quality: bool = bool(_current_settings.get("high_quality_lighting", false))
+	DioramaLighting.volumetric_fog_enabled_override = high_quality
+	DioramaLighting.area_light_shadows_enabled = high_quality
+	var warmup := KlGraphicsWarmup.new(_room_builder, kl_data, _world_viewport)
+	warmup.progress_changed.connect(main_menu.show_preparing)
+	warmup.finished.connect(warmup.queue_free)
+	add_child(warmup)
+	warmup.run(high_quality)
 
 
 func _show_main_menu(show_splash: bool = true) -> void:
