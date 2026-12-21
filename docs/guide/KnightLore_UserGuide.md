@@ -1,0 +1,136 @@
+---
+title: Knight Lore
+subtitle: 3D remake for macOS, version 1.0
+cover: shots/title.jpg
+cover_alt: Knight Lore title screen
+palette: 2B1108 B8501A FDF1E3
+---
+Sabreman has been bitten, and every night he turns into a werewolf. Guide him through the **128 rooms** of Knight Lore Castle and its woods, find the charms the wizard **Melkhior** needs for his cure, and get them to the cauldron before the **fortieth day** ends.
+
+This is a 3D remake of the 1984 ZX Spectrum classic, with orchestral music, a room map, built-in hints and save slots. Play with the keyboard or a game controller: PlayStation and Xbox controllers both work, and the on-screen prompts show the names on yours.
+
+# Gallery
+
+| ![Woodland room with a charm and a guard](shots/woodland.jpg) | ![Castle room](shots/hazards.jpg) |
+|---|---|
+| ![The cauldron room at night](shots/cauldron_night.jpg) | ![The castle map](shots/map.jpg) |
+
+# Quick Start
+
+1. Open **Knight Lore**. The window fills the screen; the green button in its corner switches to true full screen.
+2. Press any key or controller button, then choose **Start Game**.
+3. Read the story page and choose **Enter the Castle**. Tick **Do not show prologue again on start** to skip it next time.
+4. Walk through the archways to explore. Stuck in a room? Press **H**, or **Triangle / Y**, for a hint.
+
+# How to Play
+
+## Your goal
+
+Bring **14 charms** to the cauldron in **Room 136**, one at a time and in the order it asks for. The order changes from game to game. Finish before the end of **Day 40**.
+
+## Day and night
+
+- The dial at the bottom right shows the time. A day lasts about 28 seconds and so does a night, so you have roughly **37 minutes** in all.
+- **By day** you are Sabreman. **By night** you are the werewolf, who jumps about a fifth higher, so some ledges are easier after dark.
+- The change happens only when you are standing on the ground, and you cannot move while it lasts.
+- **Stay out of the cauldron room at night.** Melkhior's spells chase the werewolf and cost a life.
+
+## Charms
+
+There are seven kinds: **Diamond**, **Poison**, **Boot**, **Chalice**, **Cup**, **Bottle** and **Crystal Ball**. You can carry three.
+
+- **Pick up:** stand next to a charm and press the pick up / drop button. It goes into slot **#1** and the others move along.
+- **Drop:** the same button drops whatever is in the **[DROP]** slot. If that slot is empty, each press moves your charms along by one until something is ready to drop.
+- **Carrying three already?** Picking up another leaves the oldest one behind.
+- **Use charms as steps:** a dropped charm lands under your feet and lifts you up. Drop two or three in a row to reach high ledges, then pick them up again if you can.
+
+## Feeding the cauldron
+
+1. Go to **Room 136** by day and watch the cauldron. The charm that rises out of it is the one it wants next.
+2. Find that charm and carry it back.
+3. Jump **up onto one of the stone blocks** in the cauldron room, then drop the charm. It flies into the cauldron. Dropped from the floor, it does not count.
+
+## Dangers
+
+One touch costs a life, and you restart at the door you came in by. You begin with **five lives**. Extra lives are hidden around the castle: walk into one to collect it.
+
+- **Spikes** and **spiked balls**. Some balls fall when you pass underneath.
+- **Guards**, **ghosts**, **fire** and **bouncing balls** that patrol the rooms.
+- **Portcullis gates** that open and close, and **blocks** that sink or crumble when you stand on them.
+
+Blocks and tables can be **pushed** by walking into them. To **pull** one, stand against it, hold the pull button and walk away from it.
+
+# Controls
+
+The keyboard and controller both work all the time; just use either one. If your controller disconnects during play, the game pauses.
+
+| Action | Keyboard | PlayStation | Xbox |
+|---|---|---|---|
+| Move | Arrow keys or W A S D | Left stick or D-pad | Left stick or D-pad |
+| Jump | Space | Cross | A |
+| Pick up / drop | E or Enter | Square | X |
+| Pull a block | Hold Shift | Hold L1, R1, L2 or R2 | Hold LB, RB, LT or RT |
+| Room hint | H | Triangle | Y |
+| Castle map | M | Create | View |
+| Pause menu | Esc or P | Options | Menu |
+| Select / go back in menus | Mouse | Cross / Circle | A / B |
+| Change movement style | Tab | Pause menu | Pause menu |
+| Change camera angle | F1 | Pause menu | Pause menu |
+| Sound on / off | N | Pause menu | Pause menu |
+| Restart at once | R | Pause menu | Pause menu |
+
+**Take care with R:** it restarts straight away, without asking.
+
+## Moving with a controller
+
+The rooms are drawn at an angle, and the controller allows for that.
+
+- **Left stick:** push it the way you want Sabreman to go on the screen. When you push roughly along a wall, he follows it exactly, which lines him up with doorways and blocks.
+- **D-pad:** each direction walks along one wall, so you never need to hold two.
+
+## Moving with the keyboard
+
+- **Arrow keys:** each key walks along one wall, just like the D-pad. Hold two together to go straight up, down, left or right.
+- **W A S D:** straight up, left, down and right on the screen. Hold two together to walk along a wall.
+
+| Arrow key or D-pad | Sabreman walks |
+|---|---|
+| Up | Up and to the right |
+| Right | Down and to the right |
+| Down | Down and to the left |
+| Left | Up and to the left |
+
+## Movement styles
+
+- **Directional** (the usual setting): Sabreman turns and walks whichever way you press, as described above.
+- **Rotational:** how the 1984 original worked. Left and right turn Sabreman on the spot, and up walks forwards.
+# Map and Hints
+
+| ![The castle map](shots/map.jpg) | ![A room hint](shots/hint.jpg) |
+|---|---|
+
+- **Map:** rooms you have visited are coloured in, and the one you are in pulses gold. Click a room, or move the white frame with the controller, to see its exits and dangers. **H**, or **Cross / A**, shows that room's hint.
+- **Hints:** what is in the way, how to get past it, and whether the werewolf has an advantage there.
+
+# Settings and Saving
+
+Open **Settings** from the title screen or the pause menu.
+
+| Setting | What it does |
+|---|---|
+| Starting Lives | Normal (5), 99 or infinite |
+| Music and Sound FX Volume | Set separately |
+| Invulnerability | Nothing can hurt you: good for exploring |
+| Jump Boost | Higher, longer jumps |
+| Atmosphere FX | **High** adds fog and soft shadows. Choose **Fast** if the game feels slow |
+
+To save, pause and choose **Save Game**. There are **three slots**. Load one from the pause menu or the title screen. The game does not save by itself, so save before you quit.
+
+Saves and settings are kept in `~/Library/Application Support/Godot/app_userdata/Knight Lore`.
+
+# Credits
+
+- **Original game:** *Knight Lore* (1984) by **Tim and Chris Stamper**, published by **Ultimate Play the Game** for the ZX Spectrum. Rights are held by Microsoft / Rare.
+- **3D remake:** *Knight Lore Reimagined* by **Alistair Iain Johnson**, a non-commercial tribute: [github.com/AlistairIainJohnson/knightlore-reimagined](https://github.com/AlistairIainJohnson/knightlore-reimagined)
+- **Room data:** from the *Knight Lore* disassembly by **Richard Dymond**.
+- **Engine:** Godot 4.7.2. **Lettering:** Metamorphous by James Grieshaber.

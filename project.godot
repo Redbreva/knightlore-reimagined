@@ -10,7 +10,8 @@ config_version=5
 
 [application]
 
-config/name="Filmation 3D Foundation"
+config/name="Knight Lore"
+config/icon="res://assets/ui/app_icon.png"
 run/main_scene="res://game/knight_lore_game.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
@@ -28,6 +29,9 @@ GameTheme="*res://game/ui/game_theme.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/mode.template=2
+window/size/window_width_override.template=1920
+window/size/window_height_override.template=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -91,6 +95,7 @@ common/physics_interpolation=true
 [rendering]
 
 renderer/rendering_method="forward_plus"
+textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method.web="gl_compatibility"
 anti_aliasing/quality/msaa_3d=2
 
