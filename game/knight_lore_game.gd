@@ -205,6 +205,8 @@ func _ready() -> void:
 	_gamepad.map_pressed.connect(_toggle_map)
 	_gamepad.hint_pressed.connect(func() -> void: _toggle_hint(session.current_room_id if session != null else 136))
 	_gamepad.play_again_pressed.connect(_start_session)
+	_gamepad.load_pressed.connect(_open_load_after_game_over)
+	hud.load_game_pressed.connect(_open_load_after_game_over)
 	_gamepad.connection_lost.connect(_on_gamepad_connection_lost)
 	add_child(_gamepad)
 
@@ -683,6 +685,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					hud.refresh_scroll_layout()
 		elif k.keycode == KEY_R:
 			_start_session()
+		elif k.keycode == KEY_L:
+			_open_load_after_game_over()
 
 
 func _toggle_pause() -> void:
@@ -690,6 +694,7 @@ func _toggle_pause() -> void:
 		return
 	var is_dim: bool = (_camera_mode == DioramaCameraRig.ProjectionMode.DIMETRIC_2_1)
 	var is_mut: bool = audio_manager.muted if audio_manager != null else false
+	pause_menu.set_can_save(not _is_finished())
 	pause_menu.toggle(_use_rotational, is_dim, is_mut)
 	if audio_manager != null:
 		audio_manager.play_sfx("sfx_pause_toggle")
@@ -705,6 +710,17 @@ func _get_active_menu() -> Node:
 
 func _is_run_over() -> bool:
 	return session != null and (session.game_over or session.quest_completed) and not _victory_sequence_active
+
+
+func _is_finished() -> bool:
+	return session != null and (session.game_over or session.quest_completed)
+
+
+func _open_load_after_game_over() -> void:
+	if _get_active_menu() != null or not _is_run_over() or not _save_load_dialog.has_saves():
+		return
+	get_tree().paused = true
+	_on_open_load_dialog()
 
 
 func _on_side_button(action: StringName) -> void:
@@ -1280,7 +1296,7 @@ func _finish_victory_sequence() -> void:
 	elif audio_manager != null:
 		audio_manager.play_tune("game_complete", false)
 	if hud != null:
-		hud.show_end_screen(true, session)
+		hud.show_end_screen(true, session, "", _save_load_dialog.has_saves())
 	_refresh_hud()
 
 
@@ -1290,7 +1306,7 @@ func _on_game_over(reason: String) -> void:
 	elif audio_manager != null:
 		audio_manager.play_tune("game_over", false)
 	if hud != null:
-		hud.show_end_screen(false, session, reason)
+		hud.show_end_screen(false, session, reason, _save_load_dialog.has_saves())
 	_refresh_hud()
 
 
@@ -1378,7 +1394,7 @@ func _on_open_settings() -> void:
 
 
 func _on_open_save_dialog() -> void:
-	if _save_load_dialog != null:
+	if _save_load_dialog != null and not _is_finished():
 		_save_load_dialog.open(true)
 
 
@@ -1577,6 +1593,7 @@ func load_game_from_slot(_slot_idx: int, path: String) -> Error:
 	var data: Dictionary = parsed as Dictionary
 
 	var loaded_settings: Dictionary = data.get("settings", {}) as Dictionary
+	loaded_settings.erase("side_buttons")  # a choice about the screen, not about the saved game
 	if not loaded_settings.is_empty():
 		_apply_settings(loaded_settings)
 
@@ -1587,6 +1604,8 @@ func load_game_from_slot(_slot_idx: int, path: String) -> Error:
 
 	var sess_data: Dictionary = data.get("session", {}) as Dictionary
 	session.hydrate_state(sess_data)
+	if hud != null:
+		hud.hide_end_screen()
 
 	_is_transforming = false
 	_is_dying = false
@@ -1594,6 +1613,8 @@ func load_game_from_slot(_slot_idx: int, path: String) -> Error:
 	_victory_timeout = 0.0
 	_invuln_timer = 1.0
 
+	if score_sequencer != null:
+		score_sequencer.stop_cue(0.0)  # so the room starts its own music
 	_load_room(session.current_room_id, "")
 
 	var cam_rig: DioramaCameraRig = current_build.get("camera_rig") as DioramaCameraRig
@@ -1610,5 +1631,7 @@ func load_game_from_slot(_slot_idx: int, path: String) -> Error:
 		player.set_night_form(session.is_wulf)
 		_sync_player_jump_params()
 
+	if _is_finished() and hud != null:
+		hud.show_end_screen(session.quest_completed, session, "", _save_load_dialog.has_saves())
 	_refresh_hud()
 	return OK

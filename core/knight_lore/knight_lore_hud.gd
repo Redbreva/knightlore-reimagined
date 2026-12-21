@@ -192,6 +192,9 @@ class DayNightDial extends Control:
 			draw_string(font, Vector2(8.0, 14.0), tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, border_col if warning else Color(0.92, 0.95, 1.0, 0.88))
 
 
+## Load Saved Game was clicked on the end screen.
+signal load_game_pressed()
+
 const LEFT_CONTENT_BASE_SIZE := Vector2(246.0, 74.0)
 const RIGHT_CONTENT_BASE_SIZE := Vector2(188.0, 72.0)
 const DAY_CENTER_BASE_SIZE := Vector2(110.0, 26.0)
@@ -230,6 +233,7 @@ var _end_title: Label
 var _end_body: Label
 var _end_stats: Label
 var _end_prompt: Label
+var _end_load_btn: Button
 
 var _bound_camera: Camera3D = null
 var _bound_room_dims: Vector3 = Vector3(8.0, 6.0, 8.0)
@@ -495,7 +499,14 @@ func _build_ui() -> void:
 	_end_prompt = _make_label("Press [Enter] or [R] to Play Again", 16, Color(0.95, 0.95, 0.95))
 	_end_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
-	for c: Control in [_end_title, _end_body, _end_stats, _end_prompt]:
+	_end_load_btn = Button.new()
+	_end_load_btn.text = "Load Saved Game [L]"
+	_end_load_btn.custom_minimum_size = Vector2(280, 38)
+	_end_load_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_end_load_btn.focus_mode = Control.FOCUS_NONE  # Enter plays again
+	_end_load_btn.pressed.connect(func() -> void: load_game_pressed.emit())
+
+	for c: Control in [_end_title, _end_body, _end_stats, _end_prompt, _end_load_btn]:
 		ev.add_child(c)
 	em.add_child(ev)
 	_end_overlay.add_child(em)
@@ -716,6 +727,8 @@ func _refresh_prompts() -> void:
 			KlGamepad.button_name(JOY_BUTTON_BACK), KlGamepad.button_name(JOY_BUTTON_START)
 		]
 		end_txt = "Press [%s] to Play Again" % KlGamepad.button_name(JOY_BUTTON_A)
+	if _end_load_btn != null:
+		_end_load_btn.text = "Load Saved Game [%s]" % (KlGamepad.button_name(JOY_BUTTON_Y) if _gamepad_prompts else "L")
 	if _control_label != null and _control_label.text != ctrl_txt:
 		_control_label.text = ctrl_txt
 	if _end_prompt != null and _end_prompt.text != end_txt:
@@ -730,7 +743,8 @@ func update_inventory(slots: Array) -> void:
 		_slot_swatches[i].color = KnightLoreSession.get_charm_color(t_id)
 
 
-func show_end_screen(victory: bool, session: KnightLoreSession, reason: String = "") -> void:
+func show_end_screen(victory: bool, session: KnightLoreSession, reason: String = "", can_load: bool = false) -> void:
+	_end_load_btn.visible = can_load
 	var ui_cfg: Dictionary = session.kl_data.ui_cfg if session.kl_data != null else {}
 	if victory:
 		var v_lines: Array = (ui_cfg.get("game_complete_screen", {}) as Dictionary).get("lines", ["THE SPELL HAS BROKEN", "YOU ARE FREE", "GO FORTH TO MIREMARE"]) as Array

@@ -206,6 +206,11 @@ func open(p_rotational: bool, p_dimetric: bool, p_muted: bool) -> void:
 	get_tree().paused = true
 
 
+## A finished game must not be saved over one that can still be played.
+func set_can_save(enabled: bool) -> void:
+	_save_btn.disabled = not enabled
+
+
 func close() -> void:
 	visible = false
 	get_tree().paused = false

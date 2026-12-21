@@ -9,6 +9,8 @@ signal pause_pressed()
 signal map_pressed()
 signal hint_pressed()
 signal play_again_pressed()
+## Load Game, on the game over screen.
+signal load_pressed()
 ## The controller in use was unplugged or ran flat during play.
 signal connection_lost()
 
@@ -110,6 +112,9 @@ func _handle_play_button(button: JoyButton) -> bool:
 	if is_run_over.is_valid() and bool(is_run_over.call()):
 		if button == JOY_BUTTON_A:
 			play_again_pressed.emit()
+			return true
+		if button == JOY_BUTTON_Y:
+			load_pressed.emit()
 			return true
 		if button != JOY_BUTTON_START:
 			return false

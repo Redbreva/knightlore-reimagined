@@ -10,6 +10,7 @@ signal closed()
 const SAVE_DIR := "user://saves"
 const SLOT_COUNT := 3
 
+var save_dir: String = SAVE_DIR
 var is_save_mode: bool = true  # true = Save Game, false = Load Game
 
 var _slot_buttons: Array[Button] = []
@@ -136,10 +137,17 @@ func close() -> void:
 	closed.emit()
 
 
-func _refresh_slots() -> void:
-	DirAccess.make_dir_recursive_absolute(SAVE_DIR)
+func has_saves() -> bool:
 	for slot_idx: int in range(1, SLOT_COUNT + 1):
-		var path: String = "%s/slot_%d.json" % [SAVE_DIR, slot_idx]
+		if FileAccess.file_exists("%s/slot_%d.json" % [save_dir, slot_idx]):
+			return true
+	return false
+
+
+func _refresh_slots() -> void:
+	DirAccess.make_dir_recursive_absolute(save_dir)
+	for slot_idx: int in range(1, SLOT_COUNT + 1):
+		var path: String = "%s/slot_%d.json" % [save_dir, slot_idx]
 		var btn: Button = _slot_buttons[slot_idx - 1]
 		var info_lbl: Label = _slot_info_labels[slot_idx - 1]
 
@@ -174,7 +182,7 @@ func _refresh_slots() -> void:
 
 func _on_slot_pressed(slot_idx: int) -> void:
 	_play_click()
-	var path: String = "%s/slot_%d.json" % [SAVE_DIR, slot_idx]
+	var path: String = "%s/slot_%d.json" % [save_dir, slot_idx]
 	if is_save_mode:
 		save_selected.emit(slot_idx, path)
 	else:
