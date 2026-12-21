@@ -127,6 +127,21 @@ func test_controller_runs_the_title_menu() -> void:
 	assert_true(game.main_menu.visible)
 
 
+func test_a_mouse_click_leaves_the_splash() -> void:
+	var game: Node = await _make_game()
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = get_viewport().get_visible_rect().get_center()
+	click.global_position = click.position
+	click.pressed = true
+	game.main_menu.show_preparing(0.5, false)
+	get_viewport().push_input(click, true)
+	assert_true(game.main_menu.is_splash_active(), "Not while preparing")
+	game.main_menu.show_preparing(1.0, false)
+	get_viewport().push_input(click, true)
+	assert_false(game.main_menu.is_splash_active())
+
+
 func test_splash_waits_for_the_graphics_to_be_prepared() -> void:
 	var game: Node = await _make_game()
 	var menu: KnightLoreMainMenu = game.main_menu

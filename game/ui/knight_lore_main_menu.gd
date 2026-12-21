@@ -407,16 +407,19 @@ func _dismiss_splash() -> void:
 		set_splash_active(false)
 
 
+## The splash artwork covers the screen and takes mouse clicks, so catch them before it does.
+func _input(event: InputEvent) -> void:
+	if not visible or not _splash_active or not (event is InputEventMouseButton) or not event.is_pressed():
+		return
+	_dismiss_splash()
+	get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
 	if _splash_active:
-		var trigger: bool = false
 		if event is InputEventKey and event.pressed and not event.echo:
-			trigger = true
-		elif event is InputEventMouseButton and event.pressed:
-			trigger = true
-		if trigger:
 			_dismiss_splash()
 			get_viewport().set_input_as_handled()
 		return
