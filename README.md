@@ -36,7 +36,7 @@ Launching the project boots directly into **Knight Lore Reimagined** (`game/knig
 
 | Action | Keys |
 |---|---|
-| Move (Directional 8-way / Classic Rotational) | `WASD` / Arrow Keys |
+| Move (Directional 8-way / Classic Rotational) | Arrow Keys (each walks along one wall) / `WASD` (screen-relative) |
 | Jump | `Space` |
 | Drop / Pick Up Item (or Restart on End Screen) | `E` / `Enter` |
 | Grab & Pull Pushable Blocks |Hold `Shift` + Move |

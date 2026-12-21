@@ -279,13 +279,23 @@ func _physics_process(delta: float) -> void:
 	if enable_player_input:
 		if allow_mode_toggle_hotkey and Input.is_action_just_pressed("toggle_move_mode"):
 			toggle_move_mode()
-		var input_vec: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		var rotational: bool = move_mode == MoveMode.ROTATIONAL_4_WAY
+		var input_vec: Vector2 = KlGamepad.get_keyboard_vector(rotational)
+		if input_vec == Vector2.ZERO:
+			input_vec = KlGamepad.get_move_vector(rotational, _get_camera_pitch_deg())
 		var jump_pressed: bool = Input.is_action_just_pressed("jump")
 		var jump_held: bool = Input.is_action_pressed("jump")
 		var pull_held: bool = Input.is_action_pressed("grab_pull")
 		step_movement(input_vec, jump_pressed, delta, jump_held, pull_held)
 	else:
 		sync_shader_world_pos()
+
+
+func _get_camera_pitch_deg() -> float:
+	var mode := DioramaCameraRig.ProjectionMode.TRUE_ISOMETRIC
+	if _camera_rig != null and is_instance_valid(_camera_rig):
+		mode = _camera_rig.get_projection_mode()
+	return DioramaCameraRig.get_pitch_deg(mode)
 
 
 func _process(_delta: float) -> void:

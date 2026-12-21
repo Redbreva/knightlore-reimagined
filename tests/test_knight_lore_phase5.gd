@@ -68,7 +68,7 @@ func test_main_menu_initialization_and_strings() -> void:
 	_main_menu.set_splash_active(false)
 	assert_false(_main_menu._splash_active, "Dismissing splash should reveal main menu options")
 	assert_true(_main_menu._menu_center.visible, "Main menu options panel should become visible")
-	assert_eq(_main_menu._title_label.text, "KNIGHT LORE REIMAGINED", "Title screen must read KNIGHT LORE REIMAGINED")
+	assert_eq(_main_menu._title_label.text, "KNIGHT LORE", "Title screen must read KNIGHT LORE")
 	assert_true(_main_menu._menu_labels.is_empty(), "Menu must not display legacy 1-0 option lines")
 	assert_eq(_main_menu._selected_control_mode, "directional", "Default control should be directional")
 	assert_eq(_main_menu._selected_camera_mode, "true_isometric", "Default camera should be true_isometric")

@@ -116,7 +116,7 @@ static func get_room_hint(
 		if is_cauldron and session != null and not session.quest_completed:
 			var req_type: int = session.get_next_required_charm()
 			var charm_name: String = session.get_charm_name(req_type)
-			base["solution"] = "Melkhior currently requires the %s! Find it across the castle and cast it into the cauldron ([Shift] to drop)." % charm_name.to_upper()
+			base["solution"] = "Melkhior currently requires the %s! Find it across the castle and cast it into the cauldron (press [E], or X / Square on a controller, to drop it)." % charm_name.to_upper()
 		return base
 
 	# Procedural generation for generic chambers

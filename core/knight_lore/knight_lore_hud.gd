@@ -214,6 +214,8 @@ var _day_night_dial: DayNightDial
 var _charms_label: Label
 var _lives_label: Label
 var _control_label: Label
+var _is_rotational: bool = false
+var _gamepad_prompts: bool = false
 
 var _slot_panels: Array[PanelContainer] = []
 var _slot_swatches: Array[ColorRect] = []
@@ -690,9 +692,28 @@ func update_status(
 	var lives_txt: String = "LIVES INF" if lives >= KnightLoreSession.INFINITE_LIVES else ("LIVES %d" % maxi(lives, 0))
 	if _lives_label.text != lives_txt:
 		_lives_label.text = lives_txt
-	var ctrl_txt: String = "[Tab] %s  |  [P] Pause" % ("Rotational" if is_rotational else "Directional")
-	if _control_label.text != ctrl_txt:
+	_is_rotational = is_rotational
+	_refresh_prompts()
+
+
+## Switches the on-screen prompts between keyboard keys and controller buttons.
+func set_gamepad_prompts(enabled: bool) -> void:
+	_gamepad_prompts = enabled
+	_refresh_prompts()
+
+
+func _refresh_prompts() -> void:
+	var ctrl_txt: String = "[Tab] %s  |  [P] Pause" % ("Rotational" if _is_rotational else "Directional")
+	var end_txt: String = "Press [Enter] or [R] to Play Again"
+	if _gamepad_prompts:
+		ctrl_txt = "[%s] Map  |  [%s] Pause" % [
+			KlGamepad.button_name(JOY_BUTTON_BACK), KlGamepad.button_name(JOY_BUTTON_START)
+		]
+		end_txt = "Press [%s] to Play Again" % KlGamepad.button_name(JOY_BUTTON_A)
+	if _control_label != null and _control_label.text != ctrl_txt:
 		_control_label.text = ctrl_txt
+	if _end_prompt != null and _end_prompt.text != end_txt:
+		_end_prompt.text = end_txt
 
 
 func update_inventory(slots: Array) -> void:

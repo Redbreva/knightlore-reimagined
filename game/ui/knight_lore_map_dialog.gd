@@ -27,6 +27,7 @@ var _hint_btn: Button
 
 var _pulse_timer: float = 0.0
 var _current_room_btn: Button = null
+var _selection_frame: Panel = null
 
 
 func _init() -> void:
@@ -73,6 +74,7 @@ func open(
 	_current_requested_charm = requested_charm
 	_refresh_map_grid()
 	_inspect_room(_selected_room_id)
+	_update_selection_frame()
 	visible = true
 
 
@@ -389,7 +391,52 @@ func _refresh_map_grid() -> void:
 func _on_room_button_clicked(room_id: int) -> void:
 	_selected_room_id = room_id
 	_inspect_room(room_id)
+	_update_selection_frame()
 	room_selected.emit(room_id)
+
+
+## Moves the selection to the nearest room in a direction (controller D-pad or stick; y is down).
+func move_selection(dir: Vector2i) -> void:
+	var from := Vector2i(_selected_room_id & 0x0F, 15 - ((_selected_room_id >> 4) & 0x0F))
+	var best_id: int = -1
+	var best_score: float = INF
+	for rid: int in _grid_buttons:
+		var offset: Vector2i = Vector2i(rid & 0x0F, 15 - ((rid >> 4) & 0x0F)) - from
+		var ahead: int = offset.x * dir.x + offset.y * dir.y
+		if ahead <= 0:
+			continue
+		var sideways: int = absi(offset.x * dir.y) + absi(offset.y * dir.x)
+		var score: float = float(ahead) + 2.5 * float(sideways)
+		if score < best_score:
+			best_score = score
+			best_id = rid
+	if best_id >= 0:
+		_on_room_button_clicked(best_id)
+
+
+func request_hint_for_selection() -> void:
+	hint_requested_for_room.emit(_selected_room_id)
+
+
+func _update_selection_frame() -> void:
+	var btn: Button = _grid_buttons.get(_selected_room_id) as Button
+	if btn == null:
+		return
+	if _selection_frame == null:
+		_selection_frame = Panel.new()
+		_selection_frame.name = "SelectionFrame"
+		_selection_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var style := StyleBoxFlat.new()
+		style.draw_center = false
+		style.border_color = Color.WHITE
+		style.set_border_width_all(2)
+		style.set_corner_radius_all(4)
+		style.set_expand_margin_all(2.0)
+		_selection_frame.add_theme_stylebox_override("panel", style)
+		btn.add_child(_selection_frame)
+	elif _selection_frame.get_parent() != btn:
+		_selection_frame.reparent(btn, false)
+	_selection_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 func _on_hint_button_pressed() -> void:
