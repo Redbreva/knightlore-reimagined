@@ -147,6 +147,7 @@ func _ready() -> void:
 	pause_menu.map_requested.connect(_on_pause_map_requested)
 	pause_menu.hint_requested.connect(_on_pause_hint_requested)
 	pause_menu.prologue_requested.connect(_on_open_prologue)
+	pause_menu.is_on_top = func() -> bool: return _get_active_menu() == pause_menu
 	add_child(pause_menu)
 
 	main_menu = KnightLoreMainMenu.new()

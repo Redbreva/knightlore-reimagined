@@ -26,6 +26,15 @@ func _init() -> void:
 	_build_ui()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible or not (event is InputEventKey) or not event.is_pressed() or event.is_echo():
+		return
+	var key: Key = (event as InputEventKey).keycode
+	if key == KEY_ESCAPE or key == KEY_P:
+		_on_cancel_pressed()
+		get_viewport().set_input_as_handled()
+
+
 func set_audio_manager(mgr: ZxAudioManager) -> void:
 	_audio_mgr = mgr
 

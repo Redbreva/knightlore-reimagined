@@ -35,12 +35,41 @@ var _restart_btn: Button
 var _menu_btn: Button
 
 
+## Returns false while another window, such as Settings, is open over this menu.
+var is_on_top: Callable
+
+
 func _init() -> void:
 	name = "KnightLorePauseMenu"
 	layer = 30
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	_build_ui()
+
+
+## The game's own shortcuts stop with the game, so the menu answers the keys shown on its buttons.
+## This is _input because the interface would otherwise take Tab to move the focus.
+func _input(event: InputEvent) -> void:
+	if not visible or not (event is InputEventKey) or not event.is_pressed() or event.is_echo():
+		return
+	if is_on_top.is_valid() and not bool(is_on_top.call()):
+		return
+	match (event as InputEventKey).keycode:
+		KEY_ESCAPE, KEY_P:
+			_on_resume_pressed()
+		KEY_M:
+			_on_map_pressed()
+		KEY_H:
+			_on_hint_pressed()
+		KEY_TAB:
+			_on_control_pressed()
+		KEY_N:
+			_on_sound_pressed()
+		KEY_R:
+			_on_restart_pressed()
+		_:
+			return
+	get_viewport().set_input_as_handled()
 
 
 func _build_ui() -> void:

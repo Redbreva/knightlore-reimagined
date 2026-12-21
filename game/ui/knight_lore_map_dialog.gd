@@ -53,7 +53,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var k: InputEventKey = event as InputEventKey
-		if k.keycode == KEY_ESCAPE or k.keycode == KEY_M:
+		if k.keycode == KEY_ESCAPE or k.keycode == KEY_P or k.keycode == KEY_M:
 			close()
 			get_viewport().set_input_as_handled()
 		elif k.keycode == KEY_H:
