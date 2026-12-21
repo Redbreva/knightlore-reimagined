@@ -23,7 +23,7 @@ This guide covers a personalised Mac edition of that game, which adds game contr
 2. The first time, wait a minute or so while the game says **Preparing the castle**. After that it takes a few seconds.
 3. Press any key or controller button, then choose **Start Game**.
 4. Read the story page and choose **Enter the Castle**. Tick **Do not show prologue again on start** to skip it next time.
-5. Walk through the archways to explore. Stuck in a room? Press **H**, or **Triangle / Y**, for a hint.
+5. Walk through the archways to explore. Stuck in a room? Press **H**, or **△ / Y**, for a hint.
 
 # How to Play
 
@@ -74,7 +74,7 @@ Blocks and tables can be **pushed** by walking into them. To **pull** one, stand
 
 You only start again from the beginning if you have not saved.
 
-- **With a saved game:** choose **Load Saved Game** on the Game Over screen, or press **L**, or **Triangle / Y**. You carry on with the lives, charms and day you had when you saved.
+- **With a saved game:** choose **Load Saved Game** on the Game Over screen, or press **L**, or **△ / Y**. You carry on with the lives, charms and day you had when you saved.
 - **Without one:** you begin a new game. The charms move to new places, and you may start in a different room.
 
 **Save often, while you have lives to spare.** Nothing is saved for you, and loading gives you back only the lives you had at the time.
@@ -95,13 +95,13 @@ The keyboard and controller both work all the time; just use either one. If your
 | Action | Keyboard | PlayStation | Xbox |
 |---|---|---|---|
 | Move | Arrow keys or W A S D | Left stick or D-pad | Left stick or D-pad |
-| Jump | Space | Cross | A |
-| Pick up / drop | E or Enter | Square | X |
+| Jump | Space | ✕ Cross | A |
+| Pick up / drop | E or Enter | □ Square | X |
 | Pull a block | Hold Shift | Hold L1, R1, L2 or R2 | Hold LB, RB, LT or RT |
-| Room hint | H | Triangle | Y |
+| Room hint | H | △ Triangle | Y |
 | Castle map | M | Create | View |
 | Pause menu | Esc or P | Options | Menu |
-| Select / go back in menus | Mouse | Cross / Circle | A / B |
+| Select / go back in menus | Mouse | ✕ Cross / ○ Circle | A / B |
 | Change movement style | Tab | Pause menu | Pause menu |
 | Change camera angle | F1 | Pause menu | Pause menu |
 | Sound on / off | N | Pause menu | Pause menu |
@@ -150,7 +150,7 @@ Prefer clicking to remembering keys? Open **Settings** and switch on **Side Butt
 | ![The castle map](shots/map.jpg) | ![A room hint](shots/hint.jpg) |
 |---|---|
 
-- **Map:** rooms you have visited are coloured in, and the one you are in pulses gold. Click a room, or move the white frame with the controller, to see its exits and dangers. **H**, or **Cross / A**, shows that room's hint.
+- **Map:** rooms you have visited are coloured in, and the one you are in pulses gold. Click a room, or move the white frame with the controller, to see its exits and dangers. **H**, or **✕ / A**, shows that room's hint.
 - **Hints:** what is in the way, how to get past it, and whether the werewolf has an advantage there.
 
 # Settings and Saving

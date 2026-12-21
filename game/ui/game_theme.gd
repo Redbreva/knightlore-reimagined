@@ -9,6 +9,10 @@ extends Node
 func _ready() -> void:
 	var font := load("res://assets/ui/Metamorphous-Regular.ttf") as FontFile
 
+	# The PlayStation button shapes, which the lettering does not have.
+	if font:
+		font.fallbacks = [load("res://assets/ui/ButtonSymbols.ttf") as FontFile]
+
 	# get_project_theme() returns the live Theme resource set in project.godot
 	# (which already carries the custom_font setting). We mutate it in-place.
 	var theme: Theme = ThemeDB.get_project_theme()

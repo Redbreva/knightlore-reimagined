@@ -127,6 +127,25 @@ func test_controller_runs_the_title_menu() -> void:
 	assert_true(game.main_menu.visible)
 
 
+func test_playstation_prompts_use_the_button_shapes() -> void:
+	var game: Node = await _make_game()
+	KlGamepad.prompt_style = "playstation"
+	game._on_gamepad_device_changed(true)
+	assert_eq(game._side_buttons._shapes[&"hint"].text, "△")
+	assert_eq(game._side_buttons._shapes[&"pick_up_drop"].text, "□")
+	assert_string_ends_with(game._side_buttons.get_button(&"map").text, "\n[Create]")
+	assert_eq(game.hud._end_prompt.text, "Press ✕ to Play Again")
+	KlGamepad.prompt_style = "xbox"
+	game._on_gamepad_device_changed(true)
+	assert_eq(game.hud._end_prompt.text, "Press [A] to Play Again")
+	assert_eq(game._side_buttons._shapes[&"hint"].text, "")
+	assert_string_ends_with(game._side_buttons.get_button(&"hint").text, "\n[Y]")
+	KlGamepad.prompt_style = ""
+	var symbols: Font = (load("res://assets/ui/Metamorphous-Regular.ttf") as FontFile).fallbacks[0]
+	for shape: String in ["✕", "○", "□", "△"]:
+		assert_true(symbols.has_char(shape.unicode_at(0)), "%s can be drawn" % shape)
+
+
 func test_a_mouse_click_leaves_the_splash() -> void:
 	var game: Node = await _make_game()
 	var click := InputEventMouseButton.new()

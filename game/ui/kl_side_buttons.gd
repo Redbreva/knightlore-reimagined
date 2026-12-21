@@ -35,6 +35,7 @@ const RIGHT: Array = [
 var _columns: Array[VBoxContainer] = []
 var _buttons: Dictionary = {}
 var _specs: Dictionary = {}
+var _shapes: Dictionary = {}
 var _shown_icons: Dictionary = {}
 var _gamepad_prompts: bool = false
 var _quit_confirm_left: float = 0.0
@@ -99,6 +100,17 @@ func _make_button(spec: Array) -> Button:
 	for state: String in ["normal", "hover", "pressed"]:
 		button.add_theme_stylebox_override(state, _make_style(state))
 	button.pressed.connect(_on_pressed.bind(spec[0]))
+	var shape := Label.new()
+	shape.add_theme_font_size_override("font_size", 19)
+	shape.add_theme_color_override("font_color", GOLD)
+	shape.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	shape.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	shape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shape.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	shape.offset_top = -29.0
+	shape.offset_bottom = -3.0
+	button.add_child(shape)
+	_shapes[spec[0]] = shape
 	_buttons[spec[0]] = button
 	_specs[spec[0]] = spec
 	_set_icon(spec[0], spec[1])
@@ -137,10 +149,13 @@ func _set_icon(action: StringName, icon: String) -> void:
 func _refresh_captions() -> void:
 	for action: StringName in _buttons:
 		var spec: Array = _specs[action]
-		var key: String = spec[3]
+		var key: String = "[%s]" % spec[3] if not str(spec[3]).is_empty() else ""
 		if _gamepad_prompts:
-			key = KlGamepad.button_name(spec[4]) if int(spec[4]) >= 0 else ""
-		get_button(action).text = str(spec[2]) + ("\n[%s]" % key if not key.is_empty() else "")
+			key = KlGamepad.button_prompt(spec[4]) if int(spec[4]) >= 0 else ""
+		# A shape is too small to read at the caption's size, so it gets a larger label of its own.
+		var shape: bool = KlGamepad.is_shape(key)
+		(_shapes[action] as Label).text = key if shape else ""
+		get_button(action).text = str(spec[2]) + ("\n" + (" " if shape else key) if not key.is_empty() else "")
 	_quit_confirm_left = 0.0
 	_set_colour(get_button(&"quit"), GOLD)
 

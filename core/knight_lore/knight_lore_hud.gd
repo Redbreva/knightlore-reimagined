@@ -723,12 +723,12 @@ func _refresh_prompts() -> void:
 	var ctrl_txt: String = "[Tab] %s  |  [P] Pause" % ("Rotational" if _is_rotational else "Directional")
 	var end_txt: String = "Press [Enter] or [R] to Play Again"
 	if _gamepad_prompts:
-		ctrl_txt = "[%s] Map  |  [%s] Pause" % [
-			KlGamepad.button_name(JOY_BUTTON_BACK), KlGamepad.button_name(JOY_BUTTON_START)
+		ctrl_txt = "%s Map  |  %s Pause" % [
+			KlGamepad.button_prompt(JOY_BUTTON_BACK), KlGamepad.button_prompt(JOY_BUTTON_START)
 		]
-		end_txt = "Press [%s] to Play Again" % KlGamepad.button_name(JOY_BUTTON_A)
+		end_txt = "Press %s to Play Again" % KlGamepad.button_prompt(JOY_BUTTON_A)
 	if _end_load_btn != null:
-		_end_load_btn.text = "Load Saved Game [%s]" % (KlGamepad.button_name(JOY_BUTTON_Y) if _gamepad_prompts else "L")
+		_end_load_btn.text = "Load Saved Game %s" % (KlGamepad.button_prompt(JOY_BUTTON_Y) if _gamepad_prompts else "[L]")
 	if _control_label != null and _control_label.text != ctrl_txt:
 		_control_label.text = ctrl_txt
 	if _end_prompt != null and _end_prompt.text != end_txt:

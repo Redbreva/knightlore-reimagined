@@ -40,6 +40,8 @@ const _AXES: Dictionary = {
 }
 
 static var _actions_ready: bool = false
+## "playstation" or "xbox" shows those prompts whatever is connected, for tests and screenshots.
+static var prompt_style: String = ""
 
 
 ## Adds the controller bindings to the input map (once), alongside the keyboard ones.
@@ -122,26 +124,38 @@ static func is_playstation_name(joy_name: String) -> bool:
 
 
 static func uses_playstation_names() -> bool:
+	if not prompt_style.is_empty():
+		return prompt_style == "playstation"
 	for device: int in Input.get_connected_joypads():
 		if is_playstation_name(Input.get_joy_name(device)):
 			return true
 	return false
 
 
-## What a button is called on the connected controller.
+## How a button is marked on the connected controller: ✕ ○ □ △ on PlayStation, a letter on others.
 static func button_name(button: JoyButton) -> String:
 	var ps: bool = uses_playstation_names()
 	match button:
 		JOY_BUTTON_A:
-			return "Cross" if ps else "A"
+			return "✕" if ps else "A"
 		JOY_BUTTON_B:
-			return "Circle" if ps else "B"
+			return "○" if ps else "B"
 		JOY_BUTTON_X:
-			return "Square" if ps else "X"
+			return "□" if ps else "X"
 		JOY_BUTTON_Y:
-			return "Triangle" if ps else "Y"
+			return "△" if ps else "Y"
 		JOY_BUTTON_START:
 			return "Options" if ps else "Menu"
 		JOY_BUTTON_BACK:
 			return "Create" if ps else "View"
 	return ""
+
+
+## The same for an on-screen prompt: a shape stands alone, a letter or word goes in brackets.
+static func button_prompt(button: JoyButton) -> String:
+	var shown: String = button_name(button)
+	return shown if shown.is_empty() or is_shape(shown) else "[%s]" % shown
+
+
+static func is_shape(text: String) -> bool:
+	return text in ["✕", "○", "□", "△"]
