@@ -1,12 +1,12 @@
 #!/bin/zsh
-# Builds Knight Lore.app with Godot into ~/Developer/Builds/knightlore-reimagined.
+# Builds Knight Lore.app with Godot into ~/Developer/Builds/Knight Lore.
 #
 #   ./bundle_app.sh           build the app
 #   ./bundle_app.sh --guide   build the app and the PDF user guide
 set -euo pipefail
 
 HERE="${0:A:h}"
-BUILD_DIR="${KNIGHTLORE_BUILD_DIR:-$HOME/Developer/Builds/knightlore-reimagined}"
+BUILD_DIR="${KNIGHTLORE_BUILD_DIR:-$HOME/Developer/Builds/Knight Lore}"
 GODOT="${GODOT:-$HOME/Developer/Tools/Godot-4.7.2/Godot.app/Contents/MacOS/Godot}"
 APP="$BUILD_DIR/Knight Lore.app"
 RELEASE_DIR="$HOME/Documents/Programming Projects/Games/Knight Lore"
