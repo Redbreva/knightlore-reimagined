@@ -1,13 +1,15 @@
 ---
 title: Knight Lore
-subtitle: 3D remake for macOS, version 1.0
+subtitle: A 3D remake by Alistair Johnson
 cover: shots/title.jpg
 cover_alt: Knight Lore title screen
 palette: 2B1108 B8501A FDF1E3
 ---
 Sabreman has been bitten, and every night he turns into a werewolf. Guide him through the **128 rooms** of Knight Lore Castle and its woods, find the charms the wizard **Melkhior** needs for his cure, and get them to the cauldron before the **fortieth day** ends.
 
-This is a 3D remake of the 1984 ZX Spectrum classic, with orchestral music, a room map, built-in hints and save slots. Play with the keyboard or a game controller: PlayStation and Xbox controllers both work, and the on-screen prompts show the names on yours.
+This 3D remake of the 1984 ZX Spectrum classic was created by **Alistair Johnson**, who calls it *Knight Lore Reimagined*. The game itself is Alistair's work, and there is a link to the project under **Credits**, on the last page.
+
+This guide covers a personal Mac edition of that game, which adds game controller support, side buttons and a few fixes.
 
 # Gallery
 
@@ -143,6 +145,7 @@ Saves and settings are kept in `~/Library/Application Support/Godot/app_userdata
 # Credits
 
 - **Original game:** *Knight Lore* (1984) by **Tim and Chris Stamper**, published by **Ultimate Play the Game** for the ZX Spectrum. Rights are held by Microsoft / Rare.
-- **3D remake:** *Knight Lore Reimagined* by **Alistair Iain Johnson**, a non-commercial tribute: [github.com/AlistairIainJohnson/knightlore-reimagined](https://github.com/AlistairIainJohnson/knightlore-reimagined)
+- **3D remake:** *Knight Lore Reimagined*, created by **Alistair Johnson** as a non-commercial tribute: [github.com/AlistairIainJohnson/knightlore-reimagined](https://github.com/AlistairIainJohnson/knightlore-reimagined)
 - **Room data:** from the *Knight Lore* disassembly by **Richard Dymond**.
 - **Engine:** Godot 4.7.2. **Lettering:** Metamorphous by James Grieshaber.
+- **This edition:** a personal version of Alistair's game, with controller support, wall-following arrow keys, side buttons, a new icon, some fixes and this guide.
