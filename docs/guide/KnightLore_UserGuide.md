@@ -9,7 +9,7 @@ Sabreman has been bitten, and every night he turns into a werewolf. Guide him th
 
 The 1984 ZX Spectrum original was famous for its 3D rooms. This modern, high-resolution remake was created by **Alistair Johnson**, who calls it *Knight Lore Reimagined*. The game itself is Alistair's work, and there is a link to the project under **Credits**, on the last page.
 
-This guide covers a personal Mac edition of that game, which adds game controller support, side buttons and a few fixes.
+This guide covers a personalised Mac edition of that game, which adds game controller support, side buttons and a few fixes.
 
 # Gallery
 
@@ -177,5 +177,6 @@ Saves and settings are kept in `~/Library/Application Support/Godot/app_userdata
 - **Original game:** *Knight Lore* (1984) by **Tim and Chris Stamper**, published by **Ultimate Play the Game** for the ZX Spectrum. Rights are held by Microsoft / Rare.
 - **Modern high-resolution remake:** *Knight Lore Reimagined*, created by **Alistair Johnson** as a non-commercial tribute: [github.com/AlistairIainJohnson/knightlore-reimagined](https://github.com/AlistairIainJohnson/knightlore-reimagined)
 - **Room data:** from the *Knight Lore* disassembly by **Richard Dymond**.
-- **Engine:** Godot 4.7.2. **Lettering:** Metamorphous by James Grieshaber.
-- **This edition:** a personal version of Alistair's game, with controller support, wall-following arrow keys, side buttons, a new icon, some fixes and this guide.
+- **Engine:** Godot 4.7.2.
+- **Lettering:** Metamorphous by James Grieshaber.
+- **This edition:** a personalised version of Alistair's game, with controller support, wall-following arrow keys, side buttons, a new icon, some fixes and this guide.
