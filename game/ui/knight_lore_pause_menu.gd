@@ -16,6 +16,7 @@ signal load_game_requested()
 signal map_requested()
 signal hint_requested()
 signal prologue_requested()
+signal controls_requested()
 
 var _is_rotational: bool = false
 var _is_dimetric: bool = false
@@ -25,6 +26,7 @@ var _resume_btn: Button
 var _map_btn: Button
 var _hint_btn: Button
 var _prologue_btn: Button
+var _controls_btn: Button
 var _control_btn: Button
 var _camera_btn: Button
 var _sound_btn: Button
@@ -110,7 +112,7 @@ func _build_ui() -> void:
 	panel.add_child(margin)
 
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 14)
+	vbox.add_theme_constant_override("separation", 10)
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	margin.add_child(vbox)
 
@@ -147,6 +149,12 @@ func _build_ui() -> void:
 	_prologue_btn.custom_minimum_size = Vector2(280, 36)
 	_prologue_btn.pressed.connect(_on_prologue_pressed)
 	vbox.add_child(_prologue_btn)
+
+	_controls_btn = Button.new()
+	_controls_btn.text = "View Controls..."
+	_controls_btn.custom_minimum_size = Vector2(280, 36)
+	_controls_btn.pressed.connect(func() -> void: controls_requested.emit())
+	vbox.add_child(_controls_btn)
 
 	_control_btn = Button.new()
 	_control_btn.text = "Controls: 8-Way Directional [Tab]"

@@ -92,6 +92,8 @@ Loading a saved game also brings back the settings it was saved with, so check t
 
 The keyboard and controller both work all the time; just use either one. If your controller disconnects during play, the game pauses.
 
+**To see this list while you play,** pause and choose **View Controls**. It shows the keys, and the buttons on the controller you have connected.
+
 | Action | Keyboard | PlayStation | Xbox |
 |---|---|---|---|
 | Move | Arrow keys or W A S D | Left stick or D-pad | Left stick or D-pad |

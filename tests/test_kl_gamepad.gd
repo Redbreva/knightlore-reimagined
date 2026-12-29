@@ -174,6 +174,52 @@ func test_splash_waits_for_the_graphics_to_be_prepared() -> void:
 	assert_false(menu.is_splash_active())
 
 
+func _controls_text(game: Node) -> String:
+	var parts: PackedStringArray = []
+	for label: Node in game._controls_dialog._grid.get_children():
+		parts.append((label as Label).text)
+	return "|".join(parts)
+
+
+func test_controls_screen_opens_over_the_pause_menu() -> void:
+	var game: Node = await _make_game()
+	var pad: KlGamepadDirector = game._gamepad
+	game.main_menu.visible = false
+	game._execute_start_game({})
+	await wait_process_frames(2)
+	pad._input(_button(JOY_BUTTON_START))
+	await wait_process_frames(2)
+	var panel: Control = game.pause_menu.find_child("PausePanel", true, false)
+	assert_lte(panel.size.y, 720.0, "The pause menu fits the smallest window height")
+	game.pause_menu._controls_btn.pressed.emit()
+	await wait_process_frames(2)
+	assert_eq(pad._active_menu(), game._controls_dialog)
+	assert_string_contains(_controls_text(game), "Jump|Space|" + KlGamepad.button_name(JOY_BUTTON_A))
+	panel = game._controls_dialog.find_child("ControlsPanel", true, false)
+	assert_lte(panel.size.y, 720.0, "The controls screen fits the smallest window height")
+	pad._input(_button(JOY_BUTTON_B))
+	assert_false(game._controls_dialog.visible, "B goes back")
+	assert_true(game.pause_menu.visible)
+
+	game.pause_menu._controls_btn.pressed.emit()
+	for key: Key in [KEY_M, KEY_P]:
+		var ev := InputEventKey.new()
+		ev.keycode = key
+		ev.pressed = true
+		get_viewport().push_input(ev)
+		assert_eq(game._controls_dialog.visible, key == KEY_M, "Only P closes the list")
+		assert_true(game.pause_menu.visible, "The pause menu behind does not answer the key")
+		assert_false(game._map_dialog.visible)
+
+
+func test_controls_screen_without_a_controller_lists_only_keys() -> void:
+	var dialog := KlControlsDialog.new()
+	add_child_autofree(dialog)
+	dialog.open(false)
+	assert_eq(dialog._grid.columns, 2)
+	assert_eq((dialog._grid.get_child(1) as Label).text, "Keyboard")
+
+
 func test_controller_shortcuts_during_play() -> void:
 	var game: Node = await _make_game()
 	var pad: KlGamepadDirector = game._gamepad

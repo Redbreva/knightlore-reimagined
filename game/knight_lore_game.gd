@@ -32,6 +32,7 @@ var _save_load_dialog: KnightLoreSaveLoadDialog
 var _map_dialog: KnightLoreMapDialog
 var _hint_dialog: KnightLoreHintDialog
 var _prologue_dialog: KnightLorePrologueDialog
+var _controls_dialog: KlControlsDialog
 var _gamepad: KlGamepadDirector
 var _pending_start_settings: Dictionary = {}
 var _current_settings: Dictionary = {
@@ -154,6 +155,7 @@ func _ready() -> void:
 	pause_menu.map_requested.connect(_on_pause_map_requested)
 	pause_menu.hint_requested.connect(_on_pause_hint_requested)
 	pause_menu.prologue_requested.connect(_on_open_prologue)
+	pause_menu.controls_requested.connect(_on_open_controls)
 	pause_menu.is_on_top = func() -> bool: return _get_active_menu() == pause_menu
 	add_child(pause_menu)
 
@@ -193,7 +195,10 @@ func _ready() -> void:
 	_prologue_dialog.closed.connect(_on_prologue_closed)
 	add_child(_prologue_dialog)
 
-	for modal: CanvasLayer in [pause_menu, _settings_dialog, _save_load_dialog, _map_dialog, _hint_dialog, _prologue_dialog]:
+	_controls_dialog = KlControlsDialog.new()
+	add_child(_controls_dialog)
+
+	for modal: CanvasLayer in [pause_menu, _settings_dialog, _save_load_dialog, _map_dialog, _hint_dialog, _prologue_dialog, _controls_dialog]:
 		if modal != null:
 			modal.visibility_changed.connect(_sync_world_viewport_pause)
 
@@ -515,6 +520,7 @@ func _sync_world_viewport_pause() -> void:
 		or (_map_dialog != null and _map_dialog.visible)
 		or (_hint_dialog != null and _hint_dialog.visible)
 		or (_prologue_dialog != null and _prologue_dialog.visible)
+		or (_controls_dialog != null and _controls_dialog.visible)
 	)
 	_world_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED if any_modal else SubViewport.UPDATE_WHEN_VISIBLE
 
@@ -702,10 +708,18 @@ func _toggle_pause() -> void:
 
 ## The topmost open menu or dialog, or null during play.
 func _get_active_menu() -> Node:
-	for menu: Node in [_prologue_dialog, _hint_dialog, _map_dialog, _save_load_dialog, _settings_dialog, pause_menu, main_menu]:
+	for menu: Node in [_controls_dialog, _prologue_dialog, _hint_dialog, _map_dialog, _save_load_dialog, _settings_dialog, pause_menu, main_menu]:
 		if menu != null and bool(menu.get("visible")):
 			return menu
 	return null
+
+
+func _on_open_controls() -> void:
+	_controls_dialog.open(_has_controller())
+
+
+func _has_controller() -> bool:
+	return _gamepad.using_gamepad or not Input.get_connected_joypads().is_empty()
 
 
 func _is_run_over() -> bool:
@@ -770,6 +784,8 @@ func _on_gamepad_device_changed(using_gamepad: bool) -> void:
 		hud.set_gamepad_prompts(using_gamepad)
 	if main_menu != null:
 		main_menu.set_gamepad_prompts(using_gamepad)
+	if _controls_dialog != null and _controls_dialog.visible:
+		_controls_dialog.refresh(_has_controller())
 
 
 func _on_gamepad_connection_lost() -> void:
